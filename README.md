@@ -1,1 +1,4 @@
-# RM-AC-Maps-Archive
+# RM AC Maps Archive
+
+33 張已生成 AC 地圖紀錄網站，zip 在 Release `maps-v1` 永久下載。
+每卡多圖左右滑看同一張地圖不同路段，第一張為封面（9 張用高品質渲染封面，醜封面已換較好機位）；共 174 圖。
