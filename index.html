@@ -1,32 +1,46 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RM AC 地圖檔案庫</title>
-<meta name="description" content="RM AC 地圖生成成果檔案庫：台灣山路、海岸、城市高速、機場與國外路線，登入後下載。">
+<meta name="description" content="這裡的地圖全部由 RM AC 地圖生成網站自動生成：選真實道路，程式自動抓資料建模，登入後下載。">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#0b0d10;color:#f2f3f5;margin:0}
 a{color:#ff6b61}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.88);backdrop-filter:blur(12px);border-bottom:1px solid #1e232b}
+.nav-in{max-width:1280px;margin:auto;padding:0 24px;display:flex;align-items:center;gap:8px;min-height:60px}
+.logo{font-weight:900;letter-spacing:.04em;margin-right:auto;white-space:nowrap}.logo b{color:#ff3b30}
+.pagetab{padding:9px 16px;border-radius:999px;border:none;background:none;color:#aeb6c0;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pagetab.on{background:#ff3b30;color:#fff}
+#authBtn{padding:9px 18px;border-radius:999px;border:1px solid #39414d;background:#14181e;color:#fff;font-size:15px;cursor:pointer;white-space:nowrap}
+#authBtn:hover{border-color:#ff3b30}
+.page{display:none}.page.on{display:block}
 .hero{position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:url(assets/f6b35fc8/cover.jpg) center/cover;filter:brightness(.42)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,16,.25),#0b0d10)}
-.hero-in{position:relative;z-index:1;max-width:1280px;margin:auto;padding:26px 24px 54px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:900;letter-spacing:.04em}.logo b{color:#ff3b30}
-#authBtn{padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)}
-#authBtn:hover{border-color:#ff3b30}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:56px 0 12px}h1 b{color:#ff3b30}
-.sub{color:#c7ccd4;font-size:17px;max-width:640px;line-height:1.65;margin:0}
-.stats{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
-.stats div b{display:block;font-size:26px}.stats div span{color:#9aa3ad;font-size:13px}
-.wrap{max-width:1280px;margin:auto;padding:0 24px 48px}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #23282f;margin-top:-8px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,16,.2),#0b0d10)}
+.hero-in{position:relative;z-index:1;max-width:1280px;margin:auto;padding:64px 24px 60px}
+.badge{display:inline-block;background:rgba(255,59,48,.18);color:#ff9d94;border:1px solid rgba(255,59,48,.45);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:20px 0 14px}h1 b{color:#ff3b30}
+.sub{color:#d3d8df;font-size:18px;max-width:680px;line-height:1.7;margin:0}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.cta a,.cta button{padding:14px 26px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none}
+.cta .primary{background:#ff3b30;color:#fff;border:none}
+.cta .ghost{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.stats div b{display:block;font-size:28px}.stats div span{color:#aeb6c0;font-size:13px}
+.wrap{max-width:1280px;margin:auto;padding:8px 24px 52px}
+h2.sec{font-size:28px;margin:38px 0 6px}.sec-sub{color:#9aa3ad;margin:0 0 18px;line-height:1.65}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+.step{background:#14181e;border:1px solid #23282f;border-radius:18px;padding:22px}
+.step b.no2{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#ff3b30;color:#fff;align-items:center;justify-content:center;font-size:17px}
+.step h4{margin:14px 0 8px;font-size:18px}.step p{color:#9aa3ad;line-height:1.65;margin:0;font-size:15px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #23282f;margin-top:14px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;padding:13px 18px;background:none;border:none;border-bottom:3px solid transparent;color:#9aa3ad;font-size:17px;font-weight:700;cursor:pointer}
 .tab b{font-size:13px;background:#1d2127;border-radius:999px;padding:2px 8px;margin-left:7px;color:#c7ccd4}
 .tab.on{color:#fff;border-bottom-color:#ff3b30}.tab.on b{background:#ff3b30;color:#fff}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0 6px;position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(8px);z-index:5}
-input{flex:1;min-width:190px;padding:11px 15px;border-radius:12px;border:1px solid #2b313a;background:#14181e;color:#fff;font-size:16px;outline:none}
-input:focus{border-color:#ff3b30}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0 6px}
+input,select{padding:11px 15px;border-radius:12px;border:1px solid #2b313a;background:#14181e;color:#fff;font-size:16px;outline:none}
+input{flex:1;min-width:190px}input:focus,select:focus{border-color:#ff3b30}
 .chip{padding:9px 15px;border-radius:999px;border:1px solid #2b313a;background:#14181e;color:#d5d9df;cursor:pointer;font-size:15px}
 .chip.on{background:#ff3b30;border-color:#ff3b30;color:#fff;font-weight:700}
 .count-line{color:#9aa3ad;font-size:14px;padding:12px 2px 0}
@@ -42,11 +56,23 @@ input:focus{border-color:#ff3b30}
 .body{padding:16px 18px 18px}.meta{display:flex;gap:8px;align-items:center;font-size:13px}
 .tag{background:rgba(255,59,48,.16);color:#ff8a80;padding:3px 10px;border-radius:999px;font-weight:700}
 .ok{color:#5fd68a}.warn{color:#ffb340}
-h2{font-size:20px;margin:10px 0 6px;line-height:1.3}
+.card h3{font-size:20px;margin:10px 0 6px;line-height:1.3}
 .body p{color:#9aa3ad;margin:0 0 15px;font-size:14px}
 .dl{width:100%;padding:12px;border:none;border-radius:12px;background:#ff3b30;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 .dl:hover{background:#e02e24}.dl.locked{background:#23282f;color:#c7ccd4}
+.dl.small{width:auto;padding:10px 16px;font-size:14px;white-space:nowrap}
 .empty{display:none;text-align:center;color:#9aa3ad;padding:56px 0;font-size:17px}
+.rows{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.row{display:flex;align-items:center;gap:16px;background:#14181e;border:1px solid #23282f;border-radius:16px;padding:12px 16px 12px 12px}
+.row .no{font-size:24px;font-weight:900;color:#5b6572;width:44px;text-align:center;flex:0 0 auto}
+.row:nth-child(1) .no{color:#ffd60a}.row:nth-child(2) .no{color:#e5e7eb}.row:nth-child(3) .no{color:#f59e0b}
+.row img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.rinfo{flex:1;min-width:0}.rinfo b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rinfo span{color:#9aa3ad;font-size:13px}
+.rstat{text-align:right;flex:0 0 auto}.rstat b{font-size:22px}.rstat span{color:#9aa3ad;font-size:13px;margin-left:4px}
+.about p{color:#c7ccd4;line-height:1.85;font-size:17px;max-width:760px}
+.about .box{background:#14181e;border:1px solid #23282f;border-radius:18px;padding:24px;margin-top:20px;max-width:760px}
+.about .box p{font-size:15px;color:#9aa3ad;margin:6px 0}
 footer{border-top:1px solid #23282f;color:#8b939e;font-size:14px;line-height:1.7}
 footer .wrap{padding-top:24px;padding-bottom:34px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
@@ -56,160 +82,331 @@ footer .wrap{padding-top:24px;padding-bottom:34px}
 .gbtn{width:100%;padding:13px;border-radius:12px;border:none;background:#fff;color:#111;font-size:16px;font-weight:800;cursor:pointer}
 .cancel{width:100%;padding:11px;border-radius:12px;border:none;background:none;color:#9aa3ad;font-size:15px;cursor:pointer;margin-top:8px}
 .err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:10px;line-height:1.5}
-@media(max-width:560px){.hero-in,.wrap{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
+@media(max-width:640px){.nav-in,.wrap,.hero-in{padding-left:16px;padding-right:16px}
+.pagetab{padding:8px 11px;font-size:15px}.logo{display:none}
+.grid{grid-template-columns:1fr}.row img{width:84px}.rstat b{font-size:18px}}
 </style></head><body>
+<nav><div class="nav-in"><div class="logo">RM <b>AC</b> MAPS</div>
+<button class="pagetab on" data-page="home">首頁</button>
+<button class="pagetab" data-page="maps">地圖庫</button>
+<button class="pagetab" data-page="rank">排行榜</button>
+<button class="pagetab" data-page="about">關於</button>
+<button id="authBtn">登入</button></div></nav>
+
+<section class="page on" id="page-home">
 <header class="hero"><div class="hero-in">
-<div class="top"><div class="logo">RM <b>AC</b> MAPS</div><button id="authBtn">登入</button></div>
+<span class="badge">地圖由我們的網站自動生成</span>
 <h1>把真實道路<br>開進 <b>Assetto Corsa</b></h1>
-<p class="sub">RM AC 地圖生成成果檔案庫。每張卡左右滑看不同路段，登入後即可下載 zip，解壓放進 Assetto Corsa 的 tracks 資料夾。</p>
-<div class="stats"><div><b>25</b><span>張地圖</span></div>
+<p class="sub">這裡的每一張地圖，都是由 RM AC 地圖生成網站自動生成的：在網站上選一條真實道路，程式自動抓道路、地形與建築資料建模成 AC 地圖。這裡收錄已生成完成的成果，登入後即可下載。</p>
+<div class="cta"><button class="primary" data-goto="maps">逛地圖庫</button>
+<a class="ghost" href="https://rm-ac-track-builder.pages.dev/">自己生成一張 ↗</a></div>
+<div class="stats"><div><b>25</b><span>張已生成地圖</span></div>
 <div><b>352 km</b><span>總里程</span></div>
 <div><b>137</b><span>路段預覽圖</span></div></div>
 </div></header>
-<main class="wrap">
+<div class="wrap">
+<h2 class="sec">精選地圖</h2><p class="sec-sub">先看這幾張，每張卡左右滑可以看不同路段。</p>
+<div class="grid"><article class="card" data-cat="城市高速" data-tab="台灣道路" data-name="國道一號市區段（台北到桃園）">
+<div class="car"><div class="track"><img src="assets/f6b35fc8/cover.jpg" alt="國道一號市區段（台北到桃園） 路段 1" loading="lazy" draggable="false"><img src="assets/f6b35fc8/01.jpg" alt="國道一號市區段（台北到桃園） 路段 2" loading="lazy" draggable="false"><img src="assets/f6b35fc8/02.jpg" alt="國道一號市區段（台北到桃園） 路段 3" loading="lazy" draggable="false"><img src="assets/f6b35fc8/03.jpg" alt="國道一號市區段（台北到桃園） 路段 4" loading="lazy" draggable="false"><img src="assets/f6b35fc8/04.jpg" alt="國道一號市區段（台北到桃園） 路段 5" loading="lazy" draggable="false"><img src="assets/f6b35fc8/05.jpg" alt="國道一號市區段（台北到桃園） 路段 6" loading="lazy" draggable="false"></div><span class="count">1 / 6</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="body"><div class="meta"><span class="tag">城市高速</span><span class="ok">驗證通過</span></div><h3>國道一號市區段（台北到桃園）</h3>
+<p>27.6 km · 2026-12-31 · 未 AC 實機</p>
+<button class="dl" data-asset="f6b35fc8-track_f6b35fc85ddc.zip" data-mb="119">下載 zip · 119 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="台11線花蓮到豐濱第一段">
+<div class="car"><div class="track"><img src="assets/fabc51f4/01.jpg" alt="台11線花蓮到豐濱第一段 路段 1" loading="lazy" draggable="false"><img src="assets/fabc51f4/02.jpg" alt="台11線花蓮到豐濱第一段 路段 2" loading="lazy" draggable="false"><img src="assets/fabc51f4/03.jpg" alt="台11線花蓮到豐濱第一段 路段 3" loading="lazy" draggable="false"><img src="assets/fabc51f4/04.jpg" alt="台11線花蓮到豐濱第一段 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
+<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h3>台11線花蓮到豐濱第一段</h3>
+<p>49.2 km · 2027-01-01 · 未 AC 實機</p>
+<button class="dl" data-asset="fabc51f4-11_fabc51f4a1f6.zip" data-mb="179">下載 zip · 179 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="武嶺台14甲 翠峰到武嶺">
+<div class="car"><div class="track"><img src="assets/1d5ad539/cover.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 1" loading="lazy" draggable="false"><img src="assets/1d5ad539/01.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 2" loading="lazy" draggable="false"><img src="assets/1d5ad539/02.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 3" loading="lazy" draggable="false"><img src="assets/1d5ad539/03.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 4" loading="lazy" draggable="false"><img src="assets/1d5ad539/04.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 5" loading="lazy" draggable="false"><img src="assets/1d5ad539/05.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 6" loading="lazy" draggable="false"><img src="assets/1d5ad539/06.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 7" loading="lazy" draggable="false"></div><span class="count">1 / 7</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h3>武嶺台14甲 翠峰到武嶺</h3>
+<p>13.2 km · 2026-12-31 · 未 AC 實機</p>
+<button class="dl" data-asset="1d5ad539-14_1d5ad539f7ee.zip" data-mb="81">下載 zip · 81 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="蘭嶼環島公路（開元港環島）">
+<div class="car"><div class="track"><img src="assets/0dcc75c6/cover.jpg" alt="蘭嶼環島公路（開元港環島） 路段 1" loading="lazy" draggable="false"><img src="assets/0dcc75c6/01.jpg" alt="蘭嶼環島公路（開元港環島） 路段 2" loading="lazy" draggable="false"><img src="assets/0dcc75c6/02.jpg" alt="蘭嶼環島公路（開元港環島） 路段 3" loading="lazy" draggable="false"><img src="assets/0dcc75c6/03.jpg" alt="蘭嶼環島公路（開元港環島） 路段 4" loading="lazy" draggable="false"><img src="assets/0dcc75c6/04.jpg" alt="蘭嶼環島公路（開元港環島） 路段 5" loading="lazy" draggable="false"><img src="assets/0dcc75c6/05.jpg" alt="蘭嶼環島公路（開元港環島） 路段 6" loading="lazy" draggable="false"><img src="assets/0dcc75c6/06.jpg" alt="蘭嶼環島公路（開元港環島） 路段 7" loading="lazy" draggable="false"></div><span class="count">1 / 7</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h3>蘭嶼環島公路（開元港環島）</h3>
+<p>35.0 km · 2026-12-31 · 未 AC 實機</p>
+<button class="dl" data-asset="0dcc75c6-track_0dcc75c68e31.zip" data-mb="140">下載 zip · 140 MB</button></div></article><article class="card" data-cat="城市高速" data-tab="台灣道路" data-name="國道六號霧峰到埔里">
+<div class="car"><div class="track"><img src="assets/d1307b48/cover.jpg" alt="國道六號霧峰到埔里 路段 1" loading="lazy" draggable="false"><img src="assets/d1307b48/01.jpg" alt="國道六號霧峰到埔里 路段 2" loading="lazy" draggable="false"><img src="assets/d1307b48/02.jpg" alt="國道六號霧峰到埔里 路段 3" loading="lazy" draggable="false"><img src="assets/d1307b48/03.jpg" alt="國道六號霧峰到埔里 路段 4" loading="lazy" draggable="false"><img src="assets/d1307b48/04.jpg" alt="國道六號霧峰到埔里 路段 5" loading="lazy" draggable="false"><img src="assets/d1307b48/05.jpg" alt="國道六號霧峰到埔里 路段 6" loading="lazy" draggable="false"><img src="assets/d1307b48/06.jpg" alt="國道六號霧峰到埔里 路段 7" loading="lazy" draggable="false"><img src="assets/d1307b48/07.jpg" alt="國道六號霧峰到埔里 路段 8" loading="lazy" draggable="false"><img src="assets/d1307b48/08.jpg" alt="國道六號霧峰到埔里 路段 9" loading="lazy" draggable="false"></div><span class="count">1 / 9</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="body"><div class="meta"><span class="tag">城市高速</span><span class="ok">驗證通過</span></div><h3>國道六號霧峰到埔里</h3>
+<p>36.4 km · 2026-12-31 · 未 AC 實機</p>
+<button class="dl" data-asset="d1307b48-track_d1307b4823d6.zip" data-mb="175">下載 zip · 175 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="太魯閣中橫台8 天祥到燕子口">
+<div class="car"><div class="track"><img src="assets/59375e58/cover.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 1" loading="lazy" draggable="false"><img src="assets/59375e58/01.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 2" loading="lazy" draggable="false"><img src="assets/59375e58/02.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 3" loading="lazy" draggable="false"><img src="assets/59375e58/03.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 4" loading="lazy" draggable="false"><img src="assets/59375e58/04.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 5" loading="lazy" draggable="false"><img src="assets/59375e58/05.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 6" loading="lazy" draggable="false"><img src="assets/59375e58/06.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 7" loading="lazy" draggable="false"></div><span class="count">1 / 7</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h3>太魯閣中橫台8 天祥到燕子口</h3>
+<p>6.3 km · 2026-12-31 · 未 AC 實機</p>
+<button class="dl" data-asset="59375e58-8_59375e589088.zip" data-mb="94">下載 zip · 94 MB</button></div></article></div>
+<h2 class="sec">地圖怎麼生成的？</h2>
+<p class="sec-sub">不用手工建模，全部由我們的生成網站自動完成。</p>
+<div class="steps">
+<div class="step"><b class="no2">1</b><h4>在網站選路線</h4><p>打開生成網站，在地圖上選起點、終點，或框選一整片區域，全球都可以。</p></div>
+<div class="step"><b class="no2">2</b><h4>程式自動抓資料</h4><p>自動抓 OpenStreetMap 道路建築、高程地形與街景照片，有官方 3D 模型的國家直接用官方模型。</p></div>
+<div class="step"><b class="no2">3</b><h4>自動建模＋驗證</h4><p>道路、橋樑、高架、建築貼圖自動建模，生成後跑完整驗證，通過才交付。</p></div>
+<div class="step"><b class="no2">4</b><h4>下載放進 AC</h4><p>完成後寄下載連結到信箱，解壓放進 Assetto Corsa 的 tracks 資料夾就能開。</p></div>
+</div></div></section>
+
+<section class="page" id="page-maps"><div class="wrap">
+<h2 class="sec">地圖庫</h2>
+<p class="sec-sub">全部 25 張都是由我們的網站自動生成的成果。登入後點下載，zip 解壓放進 AC 的 tracks 資料夾。</p>
 <nav class="tabs" id="tabs"><button class="tab on" data-tab="全部">全部地圖<b>25</b></button><button class="tab" data-tab="台灣道路">台灣道路<b>15</b></button><button class="tab" data-tab="機場">機場<b>3</b></button><button class="tab" data-tab="國外">國外<b>5</b></button><button class="tab" data-tab="測試">測試<b>2</b></button></nav>
 <div class="tools"><input id="q" type="search" placeholder="搜尋地圖名稱…"><button class="chip on" data-cat="全部">全部</button><button class="chip" data-cat="台灣山路">台灣山路 6</button><button class="chip" data-cat="海岸">海岸 6</button><button class="chip" data-cat="城市高速">城市高速 3</button><button class="chip" data-cat="機場">機場 3</button><button class="chip" data-cat="國外">國外 5</button><button class="chip" data-cat="測試">測試 2</button></div>
 <div class="count-line" id="countLine"></div>
-<section class="grid" id="grid"><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="縣道136 赤崁頂到國姓">
+<div class="grid" id="grid"><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="縣道136 赤崁頂到國姓">
 <div class="car"><div class="track"><img src="assets/3d98081d/cover.jpg" alt="縣道136 赤崁頂到國姓 路段 1" loading="lazy" draggable="false"><img src="assets/3d98081d/01.jpg" alt="縣道136 赤崁頂到國姓 路段 2" loading="lazy" draggable="false"><img src="assets/3d98081d/02.jpg" alt="縣道136 赤崁頂到國姓 路段 3" loading="lazy" draggable="false"><img src="assets/3d98081d/03.jpg" alt="縣道136 赤崁頂到國姓 路段 4" loading="lazy" draggable="false"><img src="assets/3d98081d/04.jpg" alt="縣道136 赤崁頂到國姓 路段 5" loading="lazy" draggable="false"><img src="assets/3d98081d/05.jpg" alt="縣道136 赤崁頂到國姓 路段 6" loading="lazy" draggable="false"><img src="assets/3d98081d/06.jpg" alt="縣道136 赤崁頂到國姓 路段 7" loading="lazy" draggable="false"><img src="assets/3d98081d/07.jpg" alt="縣道136 赤崁頂到國姓 路段 8" loading="lazy" draggable="false"><img src="assets/3d98081d/08.jpg" alt="縣道136 赤崁頂到國姓 路段 9" loading="lazy" draggable="false"></div><span class="count">1 / 9</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h2>縣道136 赤崁頂到國姓</h2>
+<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h3>縣道136 赤崁頂到國姓</h3>
 <p>17.7 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="3d98081d-136_3d98081d00d7.zip">下載 zip · 100 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="阿里山台18 隙頂到石棹">
+<button class="dl" data-asset="3d98081d-136_3d98081d00d7.zip" data-mb="100">下載 zip · 100 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="阿里山台18 隙頂到石棹">
 <div class="car"><div class="track"><img src="assets/alishan-v5/01.jpg" alt="阿里山台18 隙頂到石棹 路段 1" loading="lazy" draggable="false"><img src="assets/alishan-v5/02.jpg" alt="阿里山台18 隙頂到石棹 路段 2" loading="lazy" draggable="false"><img src="assets/alishan-v5/03.jpg" alt="阿里山台18 隙頂到石棹 路段 3" loading="lazy" draggable="false"><img src="assets/alishan-v5/04.jpg" alt="阿里山台18 隙頂到石棹 路段 4" loading="lazy" draggable="false"><img src="assets/alishan-v5/05.jpg" alt="阿里山台18 隙頂到石棹 路段 5" loading="lazy" draggable="false"><img src="assets/alishan-v5/06.jpg" alt="阿里山台18 隙頂到石棹 路段 6" loading="lazy" draggable="false"></div><span class="count">1 / 6</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h2>阿里山台18 隙頂到石棹</h2>
+<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h3>阿里山台18 隙頂到石棹</h3>
 <p>13.9 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="alishan-v5-alishan_tai18.zip">下載 zip · 117 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="北宜路線測試（坪林段）">
+<button class="dl" data-asset="alishan-v5-alishan_tai18.zip" data-mb="117">下載 zip · 117 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="北宜路線測試（坪林段）">
 <div class="car"><div class="track"><img src="assets/cd829353/01.jpg" alt="北宜路線測試（坪林段） 路段 1" loading="lazy" draggable="false"><img src="assets/cd829353/02.jpg" alt="北宜路線測試（坪林段） 路段 2" loading="lazy" draggable="false"><img src="assets/cd829353/03.jpg" alt="北宜路線測試（坪林段） 路段 3" loading="lazy" draggable="false"><img src="assets/cd829353/04.jpg" alt="北宜路線測試（坪林段） 路段 4" loading="lazy" draggable="false"><img src="assets/cd829353/05.jpg" alt="北宜路線測試（坪林段） 路段 5" loading="lazy" draggable="false"><img src="assets/cd829353/06.jpg" alt="北宜路線測試（坪林段） 路段 6" loading="lazy" draggable="false"></div><span class="count">1 / 6</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h2>北宜路線測試（坪林段）</h2>
+<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h3>北宜路線測試（坪林段）</h3>
 <p>13.6 km · 2026-12-30 · 未 AC 實機</p>
-<button class="dl" data-asset="cd829353-track_cd8293535bb4.zip">下載 zip · 93 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="武嶺台14甲 翠峰到武嶺">
+<button class="dl" data-asset="cd829353-track_cd8293535bb4.zip" data-mb="93">下載 zip · 93 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="武嶺台14甲 翠峰到武嶺">
 <div class="car"><div class="track"><img src="assets/1d5ad539/cover.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 1" loading="lazy" draggable="false"><img src="assets/1d5ad539/01.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 2" loading="lazy" draggable="false"><img src="assets/1d5ad539/02.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 3" loading="lazy" draggable="false"><img src="assets/1d5ad539/03.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 4" loading="lazy" draggable="false"><img src="assets/1d5ad539/04.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 5" loading="lazy" draggable="false"><img src="assets/1d5ad539/05.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 6" loading="lazy" draggable="false"><img src="assets/1d5ad539/06.jpg" alt="武嶺台14甲 翠峰到武嶺 路段 7" loading="lazy" draggable="false"></div><span class="count">1 / 7</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h2>武嶺台14甲 翠峰到武嶺</h2>
+<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h3>武嶺台14甲 翠峰到武嶺</h3>
 <p>13.2 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="1d5ad539-14_1d5ad539f7ee.zip">下載 zip · 81 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="太魯閣中橫台8 天祥到燕子口">
+<button class="dl" data-asset="1d5ad539-14_1d5ad539f7ee.zip" data-mb="81">下載 zip · 81 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="太魯閣中橫台8 天祥到燕子口">
 <div class="car"><div class="track"><img src="assets/59375e58/cover.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 1" loading="lazy" draggable="false"><img src="assets/59375e58/01.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 2" loading="lazy" draggable="false"><img src="assets/59375e58/02.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 3" loading="lazy" draggable="false"><img src="assets/59375e58/03.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 4" loading="lazy" draggable="false"><img src="assets/59375e58/04.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 5" loading="lazy" draggable="false"><img src="assets/59375e58/05.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 6" loading="lazy" draggable="false"><img src="assets/59375e58/06.jpg" alt="太魯閣中橫台8 天祥到燕子口 路段 7" loading="lazy" draggable="false"></div><span class="count">1 / 7</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h2>太魯閣中橫台8 天祥到燕子口</h2>
+<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h3>太魯閣中橫台8 天祥到燕子口</h3>
 <p>6.3 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="59375e58-8_59375e589088.zip">下載 zip · 94 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="南橫台20 天池到埡口">
+<button class="dl" data-asset="59375e58-8_59375e589088.zip" data-mb="94">下載 zip · 94 MB</button></div></article><article class="card" data-cat="台灣山路" data-tab="台灣道路" data-name="南橫台20 天池到埡口">
 <div class="car"><div class="track"><img src="assets/81f8ec05/cover.jpg" alt="南橫台20 天池到埡口 路段 1" loading="lazy" draggable="false"><img src="assets/81f8ec05/01.jpg" alt="南橫台20 天池到埡口 路段 2" loading="lazy" draggable="false"><img src="assets/81f8ec05/02.jpg" alt="南橫台20 天池到埡口 路段 3" loading="lazy" draggable="false"><img src="assets/81f8ec05/03.jpg" alt="南橫台20 天池到埡口 路段 4" loading="lazy" draggable="false"><img src="assets/81f8ec05/04.jpg" alt="南橫台20 天池到埡口 路段 5" loading="lazy" draggable="false"><img src="assets/81f8ec05/05.jpg" alt="南橫台20 天池到埡口 路段 6" loading="lazy" draggable="false"><img src="assets/81f8ec05/06.jpg" alt="南橫台20 天池到埡口 路段 7" loading="lazy" draggable="false"></div><span class="count">1 / 7</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h2>南橫台20 天池到埡口</h2>
+<div class="body"><div class="meta"><span class="tag">台灣山路</span><span class="ok">驗證通過</span></div><h3>南橫台20 天池到埡口</h3>
 <p>6.2 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="81f8ec05-20_81f8ec05f83b.zip">下載 zip · 90 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="台11線花蓮到豐濱第一段">
+<button class="dl" data-asset="81f8ec05-20_81f8ec05f83b.zip" data-mb="90">下載 zip · 90 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="台11線花蓮到豐濱第一段">
 <div class="car"><div class="track"><img src="assets/fabc51f4/01.jpg" alt="台11線花蓮到豐濱第一段 路段 1" loading="lazy" draggable="false"><img src="assets/fabc51f4/02.jpg" alt="台11線花蓮到豐濱第一段 路段 2" loading="lazy" draggable="false"><img src="assets/fabc51f4/03.jpg" alt="台11線花蓮到豐濱第一段 路段 3" loading="lazy" draggable="false"><img src="assets/fabc51f4/04.jpg" alt="台11線花蓮到豐濱第一段 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h2>台11線花蓮到豐濱第一段</h2>
+<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h3>台11線花蓮到豐濱第一段</h3>
 <p>49.2 km · 2027-01-01 · 未 AC 實機</p>
-<button class="dl" data-asset="fabc51f4-11_fabc51f4a1f6.zip">下載 zip · 179 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="蘭嶼環島公路（開元港環島）">
+<button class="dl" data-asset="fabc51f4-11_fabc51f4a1f6.zip" data-mb="179">下載 zip · 179 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="蘭嶼環島公路（開元港環島）">
 <div class="car"><div class="track"><img src="assets/0dcc75c6/cover.jpg" alt="蘭嶼環島公路（開元港環島） 路段 1" loading="lazy" draggable="false"><img src="assets/0dcc75c6/01.jpg" alt="蘭嶼環島公路（開元港環島） 路段 2" loading="lazy" draggable="false"><img src="assets/0dcc75c6/02.jpg" alt="蘭嶼環島公路（開元港環島） 路段 3" loading="lazy" draggable="false"><img src="assets/0dcc75c6/03.jpg" alt="蘭嶼環島公路（開元港環島） 路段 4" loading="lazy" draggable="false"><img src="assets/0dcc75c6/04.jpg" alt="蘭嶼環島公路（開元港環島） 路段 5" loading="lazy" draggable="false"><img src="assets/0dcc75c6/05.jpg" alt="蘭嶼環島公路（開元港環島） 路段 6" loading="lazy" draggable="false"><img src="assets/0dcc75c6/06.jpg" alt="蘭嶼環島公路（開元港環島） 路段 7" loading="lazy" draggable="false"></div><span class="count">1 / 7</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h2>蘭嶼環島公路（開元港環島）</h2>
+<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h3>蘭嶼環島公路（開元港環島）</h3>
 <p>35.0 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="0dcc75c6-track_0dcc75c68e31.zip">下載 zip · 140 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="花蓮">
+<button class="dl" data-asset="0dcc75c6-track_0dcc75c68e31.zip" data-mb="140">下載 zip · 140 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="花蓮">
 <div class="car"><div class="track"><img src="assets/44dd838e/03.jpg" alt="花蓮 路段 1" loading="lazy" draggable="false"><img src="assets/44dd838e/01.jpg" alt="花蓮 路段 2" loading="lazy" draggable="false"><img src="assets/44dd838e/02.jpg" alt="花蓮 路段 3" loading="lazy" draggable="false"><img src="assets/44dd838e/04.jpg" alt="花蓮 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h2>花蓮</h2>
+<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h3>花蓮</h3>
 <p>22.7 km · 2026-12-28 · 未 AC 實機</p>
-<button class="dl" data-asset="44dd838e-track_44dd838eaa9f.zip">下載 zip · 80 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="蘇花清水斷崖">
+<button class="dl" data-asset="44dd838e-track_44dd838eaa9f.zip" data-mb="80">下載 zip · 80 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="蘇花清水斷崖">
 <div class="car"><div class="track"><img src="assets/suhua-v4/01.jpg" alt="蘇花清水斷崖 路段 1" loading="lazy" draggable="false"><img src="assets/suhua-v4/02.jpg" alt="蘇花清水斷崖 路段 2" loading="lazy" draggable="false"><img src="assets/suhua-v4/03.jpg" alt="蘇花清水斷崖 路段 3" loading="lazy" draggable="false"><img src="assets/suhua-v4/04.jpg" alt="蘇花清水斷崖 路段 4" loading="lazy" draggable="false"><img src="assets/suhua-v4/05.jpg" alt="蘇花清水斷崖 路段 5" loading="lazy" draggable="false"><img src="assets/suhua-v4/06.jpg" alt="蘇花清水斷崖 路段 6" loading="lazy" draggable="false"></div><span class="count">1 / 6</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h2>蘇花清水斷崖</h2>
+<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h3>蘇花清水斷崖</h3>
 <p>7.5 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="suhua-v4-suhua_qingshui.zip">下載 zip · 79 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="北海岸路線 台2線野柳到金山">
+<button class="dl" data-asset="suhua-v4-suhua_qingshui.zip" data-mb="79">下載 zip · 79 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="北海岸路線 台2線野柳到金山">
 <div class="car"><div class="track"><img src="assets/faed0a6e/01.jpg" alt="北海岸路線 台2線野柳到金山 路段 1" loading="lazy" draggable="false"><img src="assets/faed0a6e/02.jpg" alt="北海岸路線 台2線野柳到金山 路段 2" loading="lazy" draggable="false"><img src="assets/faed0a6e/03.jpg" alt="北海岸路線 台2線野柳到金山 路段 3" loading="lazy" draggable="false"><img src="assets/faed0a6e/04.jpg" alt="北海岸路線 台2線野柳到金山 路段 4" loading="lazy" draggable="false"><img src="assets/faed0a6e/05.jpg" alt="北海岸路線 台2線野柳到金山 路段 5" loading="lazy" draggable="false"><img src="assets/faed0a6e/06.jpg" alt="北海岸路線 台2線野柳到金山 路段 6" loading="lazy" draggable="false"></div><span class="count">1 / 6</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h2>北海岸路線 台2線野柳到金山</h2>
+<div class="body"><div class="meta"><span class="tag">海岸</span><span class="ok">驗證通過</span></div><h3>北海岸路線 台2線野柳到金山</h3>
 <p>7.4 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="faed0a6e-2_faed0a6e8460.zip">下載 zip · 80 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="桃園濱海">
+<button class="dl" data-asset="faed0a6e-2_faed0a6e8460.zip" data-mb="80">下載 zip · 80 MB</button></div></article><article class="card" data-cat="海岸" data-tab="台灣道路" data-name="桃園濱海">
 <div class="car"><div class="track"><img src="assets/28b48160/04.jpg" alt="桃園濱海 路段 1" loading="lazy" draggable="false"><img src="assets/28b48160/01.jpg" alt="桃園濱海 路段 2" loading="lazy" draggable="false"><img src="assets/28b48160/02.jpg" alt="桃園濱海 路段 3" loading="lazy" draggable="false"><img src="assets/28b48160/03.jpg" alt="桃園濱海 路段 4" loading="lazy" draggable="false"><img src="assets/28b48160/05.jpg" alt="桃園濱海 路段 5" loading="lazy" draggable="false"></div><span class="count">1 / 5</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">海岸</span><span class="warn">驗證未全過</span></div><h2>桃園濱海</h2>
+<div class="body"><div class="meta"><span class="tag">海岸</span><span class="warn">驗證未全過</span></div><h3>桃園濱海</h3>
 <p>4.1 km · 2026-12-30 · 未 AC 實機</p>
-<button class="dl" data-asset="28b48160-track_28b481600f39.zip">下載 zip · 31 MB</button></div></article><article class="card" data-cat="城市高速" data-tab="台灣道路" data-name="國道六號霧峰到埔里">
+<button class="dl" data-asset="28b48160-track_28b481600f39.zip" data-mb="31">下載 zip · 31 MB</button></div></article><article class="card" data-cat="城市高速" data-tab="台灣道路" data-name="國道六號霧峰到埔里">
 <div class="car"><div class="track"><img src="assets/d1307b48/cover.jpg" alt="國道六號霧峰到埔里 路段 1" loading="lazy" draggable="false"><img src="assets/d1307b48/01.jpg" alt="國道六號霧峰到埔里 路段 2" loading="lazy" draggable="false"><img src="assets/d1307b48/02.jpg" alt="國道六號霧峰到埔里 路段 3" loading="lazy" draggable="false"><img src="assets/d1307b48/03.jpg" alt="國道六號霧峰到埔里 路段 4" loading="lazy" draggable="false"><img src="assets/d1307b48/04.jpg" alt="國道六號霧峰到埔里 路段 5" loading="lazy" draggable="false"><img src="assets/d1307b48/05.jpg" alt="國道六號霧峰到埔里 路段 6" loading="lazy" draggable="false"><img src="assets/d1307b48/06.jpg" alt="國道六號霧峰到埔里 路段 7" loading="lazy" draggable="false"><img src="assets/d1307b48/07.jpg" alt="國道六號霧峰到埔里 路段 8" loading="lazy" draggable="false"><img src="assets/d1307b48/08.jpg" alt="國道六號霧峰到埔里 路段 9" loading="lazy" draggable="false"></div><span class="count">1 / 9</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">城市高速</span><span class="ok">驗證通過</span></div><h2>國道六號霧峰到埔里</h2>
+<div class="body"><div class="meta"><span class="tag">城市高速</span><span class="ok">驗證通過</span></div><h3>國道六號霧峰到埔里</h3>
 <p>36.4 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="d1307b48-track_d1307b4823d6.zip">下載 zip · 175 MB</button></div></article><article class="card" data-cat="城市高速" data-tab="台灣道路" data-name="國道一號市區段（台北到桃園）">
+<button class="dl" data-asset="d1307b48-track_d1307b4823d6.zip" data-mb="175">下載 zip · 175 MB</button></div></article><article class="card" data-cat="城市高速" data-tab="台灣道路" data-name="國道一號市區段（台北到桃園）">
 <div class="car"><div class="track"><img src="assets/f6b35fc8/cover.jpg" alt="國道一號市區段（台北到桃園） 路段 1" loading="lazy" draggable="false"><img src="assets/f6b35fc8/01.jpg" alt="國道一號市區段（台北到桃園） 路段 2" loading="lazy" draggable="false"><img src="assets/f6b35fc8/02.jpg" alt="國道一號市區段（台北到桃園） 路段 3" loading="lazy" draggable="false"><img src="assets/f6b35fc8/03.jpg" alt="國道一號市區段（台北到桃園） 路段 4" loading="lazy" draggable="false"><img src="assets/f6b35fc8/04.jpg" alt="國道一號市區段（台北到桃園） 路段 5" loading="lazy" draggable="false"><img src="assets/f6b35fc8/05.jpg" alt="國道一號市區段（台北到桃園） 路段 6" loading="lazy" draggable="false"></div><span class="count">1 / 6</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">城市高速</span><span class="ok">驗證通過</span></div><h2>國道一號市區段（台北到桃園）</h2>
+<div class="body"><div class="meta"><span class="tag">城市高速</span><span class="ok">驗證通過</span></div><h3>國道一號市區段（台北到桃園）</h3>
 <p>27.6 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="f6b35fc8-track_f6b35fc85ddc.zip">下載 zip · 119 MB</button></div></article><article class="card" data-cat="城市高速" data-tab="台灣道路" data-name="萬華板橋">
+<button class="dl" data-asset="f6b35fc8-track_f6b35fc85ddc.zip" data-mb="119">下載 zip · 119 MB</button></div></article><article class="card" data-cat="城市高速" data-tab="台灣道路" data-name="萬華板橋">
 <div class="car"><div class="track"><img src="assets/04b93d8a/01.jpg" alt="萬華板橋 路段 1" loading="lazy" draggable="false"><img src="assets/04b93d8a/02.jpg" alt="萬華板橋 路段 2" loading="lazy" draggable="false"><img src="assets/04b93d8a/03.jpg" alt="萬華板橋 路段 3" loading="lazy" draggable="false"><img src="assets/04b93d8a/04.jpg" alt="萬華板橋 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">城市高速</span><span class="warn">驗證未全過</span></div><h2>萬華板橋</h2>
+<div class="body"><div class="meta"><span class="tag">城市高速</span><span class="warn">驗證未全過</span></div><h3>萬華板橋</h3>
 <p>6.7 km · 2026-12-27 · 未 AC 實機</p>
-<button class="dl" data-asset="04b93d8a-track.zip">下載 zip · 19 MB</button></div></article><article class="card" data-cat="機場" data-tab="機場" data-name="桃園機場 rctp">
+<button class="dl" data-asset="04b93d8a-track.zip" data-mb="19">下載 zip · 19 MB</button></div></article><article class="card" data-cat="機場" data-tab="機場" data-name="桃園機場 rctp">
 <div class="car"><div class="track"><img src="assets/taoyuan-airport-20261230/02.jpg" alt="桃園機場 RCTP 路段 1" loading="lazy" draggable="false"><img src="assets/taoyuan-airport-20261230/01.jpg" alt="桃園機場 RCTP 路段 2" loading="lazy" draggable="false"><img src="assets/taoyuan-airport-20261230/03.jpg" alt="桃園機場 RCTP 路段 3" loading="lazy" draggable="false"></div><span class="count">1 / 3</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">機場</span><span class="ok">驗證通過</span></div><h2>桃園機場 RCTP</h2>
+<div class="body"><div class="meta"><span class="tag">機場</span><span class="ok">驗證通過</span></div><h3>桃園機場 RCTP</h3>
 <p>9.3 km · 2026-12-30 · 未 AC 實機</p>
-<button class="dl" data-asset="taoyuan-airport-20261230-taoyuan_airport_rctp.zip">下載 zip · 50 MB</button></div></article><article class="card" data-cat="機場" data-tab="機場" data-name="高雄機場 rckh">
+<button class="dl" data-asset="taoyuan-airport-20261230-taoyuan_airport_rctp.zip" data-mb="50">下載 zip · 50 MB</button></div></article><article class="card" data-cat="機場" data-tab="機場" data-name="高雄機場 rckh">
 <div class="car"><div class="track"><img src="assets/kaohsiung-airport-20261230/01.jpg" alt="高雄機場 RCKH 路段 1" loading="lazy" draggable="false"><img src="assets/kaohsiung-airport-20261230/02.jpg" alt="高雄機場 RCKH 路段 2" loading="lazy" draggable="false"><img src="assets/kaohsiung-airport-20261230/03.jpg" alt="高雄機場 RCKH 路段 3" loading="lazy" draggable="false"><img src="assets/kaohsiung-airport-20261230/04.jpg" alt="高雄機場 RCKH 路段 4" loading="lazy" draggable="false"><img src="assets/kaohsiung-airport-20261230/05.jpg" alt="高雄機場 RCKH 路段 5" loading="lazy" draggable="false"></div><span class="count">1 / 5</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">機場</span><span class="ok">驗證通過</span></div><h2>高雄機場 RCKH</h2>
+<div class="body"><div class="meta"><span class="tag">機場</span><span class="ok">驗證通過</span></div><h3>高雄機場 RCKH</h3>
 <p>5.2 km · 2026-12-30 · 未 AC 實機</p>
-<button class="dl" data-asset="kaohsiung-airport-20261230-kaohsiung_airport_rckh.zip">下載 zip · 65 MB</button></div></article><article class="card" data-cat="機場" data-tab="機場" data-name="松山機場 rcss">
+<button class="dl" data-asset="kaohsiung-airport-20261230-kaohsiung_airport_rckh.zip" data-mb="65">下載 zip · 65 MB</button></div></article><article class="card" data-cat="機場" data-tab="機場" data-name="松山機場 rcss">
 <div class="car"><div class="track"><img src="assets/songshan-airport-20261230/01.jpg" alt="松山機場 RCSS 路段 1" loading="lazy" draggable="false"><img src="assets/songshan-airport-20261230/02.jpg" alt="松山機場 RCSS 路段 2" loading="lazy" draggable="false"><img src="assets/songshan-airport-20261230/03.jpg" alt="松山機場 RCSS 路段 3" loading="lazy" draggable="false"><img src="assets/songshan-airport-20261230/04.jpg" alt="松山機場 RCSS 路段 4" loading="lazy" draggable="false"><img src="assets/songshan-airport-20261230/05.jpg" alt="松山機場 RCSS 路段 5" loading="lazy" draggable="false"></div><span class="count">1 / 5</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">機場</span><span class="ok">驗證通過</span></div><h2>松山機場 RCSS</h2>
+<div class="body"><div class="meta"><span class="tag">機場</span><span class="ok">驗證通過</span></div><h3>松山機場 RCSS</h3>
 <p>3.2 km · 2026-12-30 · 未 AC 實機</p>
-<button class="dl" data-asset="songshan-airport-20261230-songshan_airport_rcss.zip">下載 zip · 65 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="los angeles">
+<button class="dl" data-asset="songshan-airport-20261230-songshan_airport_rcss.zip" data-mb="65">下載 zip · 65 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="los angeles">
 <div class="car"><div class="track"><img src="assets/3d32a7bf/01.jpg" alt="Los Angeles 路段 1" loading="lazy" draggable="false"><img src="assets/3d32a7bf/02.jpg" alt="Los Angeles 路段 2" loading="lazy" draggable="false"><img src="assets/3d32a7bf/03.jpg" alt="Los Angeles 路段 3" loading="lazy" draggable="false"><img src="assets/3d32a7bf/04.jpg" alt="Los Angeles 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h2>Los Angeles</h2>
+<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h3>Los Angeles</h3>
 <p>25.8 km · 2026-12-27 · 未 AC 實機</p>
-<button class="dl" data-asset="3d32a7bf-los_angeles.zip">下載 zip · 67 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="冰島雪地路線 jökulsárlón">
+<button class="dl" data-asset="3d32a7bf-los_angeles.zip" data-mb="67">下載 zip · 67 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="冰島雪地路線 jökulsárlón">
 <div class="car"><div class="track"><img src="assets/7c40542e/01.jpg" alt="冰島雪地路線 Jökulsárlón 路段 1" loading="lazy" draggable="false"><img src="assets/7c40542e/02.jpg" alt="冰島雪地路線 Jökulsárlón 路段 2" loading="lazy" draggable="false"><img src="assets/7c40542e/03.jpg" alt="冰島雪地路線 Jökulsárlón 路段 3" loading="lazy" draggable="false"><img src="assets/7c40542e/04.jpg" alt="冰島雪地路線 Jökulsárlón 路段 4" loading="lazy" draggable="false"><img src="assets/7c40542e/05.jpg" alt="冰島雪地路線 Jökulsárlón 路段 5" loading="lazy" draggable="false"><img src="assets/7c40542e/06.jpg" alt="冰島雪地路線 Jökulsárlón 路段 6" loading="lazy" draggable="false"></div><span class="count">1 / 6</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h2>冰島雪地路線 Jökulsárlón</h2>
+<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h3>冰島雪地路線 Jökulsárlón</h3>
 <p>8.3 km · 2026-12-31 · 未 AC 實機</p>
-<button class="dl" data-asset="7c40542e-j_kuls_rl_n_7c40542e634d.zip">下載 zip · 47 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="monaco">
+<button class="dl" data-asset="7c40542e-j_kuls_rl_n_7c40542e634d.zip" data-mb="47">下載 zip · 47 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="monaco">
 <div class="car"><div class="track"><img src="assets/7ce7cc74/01.jpg" alt="Monaco 路段 1" loading="lazy" draggable="false"><img src="assets/7ce7cc74/02.jpg" alt="Monaco 路段 2" loading="lazy" draggable="false"><img src="assets/7ce7cc74/03.jpg" alt="Monaco 路段 3" loading="lazy" draggable="false"><img src="assets/7ce7cc74/04.jpg" alt="Monaco 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h2>Monaco</h2>
+<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h3>Monaco</h3>
 <p>6.9 km · 2026-12-28 · 未 AC 實機</p>
-<button class="dl" data-asset="7ce7cc74-monaco.zip">下載 zip · 66 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="santa monica">
+<button class="dl" data-asset="7ce7cc74-monaco.zip" data-mb="66">下載 zip · 66 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="santa monica">
 <div class="car"><div class="track"><img src="assets/96da788d/02.jpg" alt="Santa Monica 路段 1" loading="lazy" draggable="false"><img src="assets/96da788d/01.jpg" alt="Santa Monica 路段 2" loading="lazy" draggable="false"><img src="assets/96da788d/03.jpg" alt="Santa Monica 路段 3" loading="lazy" draggable="false"><img src="assets/96da788d/04.jpg" alt="Santa Monica 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h2>Santa Monica</h2>
+<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h3>Santa Monica</h3>
 <p>6.2 km · 2026-12-27 · 未 AC 實機</p>
-<button class="dl" data-asset="96da788d-santa_monica.zip">下載 zip · 20 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="巴黎凱旋門">
+<button class="dl" data-asset="96da788d-santa_monica.zip" data-mb="20">下載 zip · 20 MB</button></div></article><article class="card" data-cat="國外" data-tab="國外" data-name="巴黎凱旋門">
 <div class="car"><div class="track"><img src="assets/37925719/cover.jpg" alt="巴黎凱旋門 路段 1" loading="lazy" draggable="false"><img src="assets/37925719/01.jpg" alt="巴黎凱旋門 路段 2" loading="lazy" draggable="false"><img src="assets/37925719/02.jpg" alt="巴黎凱旋門 路段 3" loading="lazy" draggable="false"><img src="assets/37925719/03.jpg" alt="巴黎凱旋門 路段 4" loading="lazy" draggable="false"><img src="assets/37925719/04.jpg" alt="巴黎凱旋門 路段 5" loading="lazy" draggable="false"></div><span class="count">1 / 5</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h2>巴黎凱旋門</h2>
+<div class="body"><div class="meta"><span class="tag">國外</span><span class="ok">驗證通過</span></div><h3>巴黎凱旋門</h3>
 <p>6.1 km · 2026-12-28 · 未 AC 實機</p>
-<button class="dl" data-asset="37925719-track.zip">下載 zip · 98 MB</button></div></article><article class="card" data-cat="測試" data-tab="測試" data-name="台北地圖測試版v1">
+<button class="dl" data-asset="37925719-track.zip" data-mb="98">下載 zip · 98 MB</button></div></article><article class="card" data-cat="測試" data-tab="測試" data-name="台北地圖測試版v1">
 <div class="car"><div class="track"><img src="assets/4ea50c5d/01.jpg" alt="台北地圖測試版v1 路段 1" loading="lazy" draggable="false"><img src="assets/4ea50c5d/02.jpg" alt="台北地圖測試版v1 路段 2" loading="lazy" draggable="false"><img src="assets/4ea50c5d/03.jpg" alt="台北地圖測試版v1 路段 3" loading="lazy" draggable="false"><img src="assets/4ea50c5d/04.jpg" alt="台北地圖測試版v1 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">測試</span><span class="ok">驗證通過</span></div><h2>台北地圖測試版v1</h2>
+<div class="body"><div class="meta"><span class="tag">測試</span><span class="ok">驗證通過</span></div><h3>台北地圖測試版v1</h3>
 <p>6.8 km · 2026-12-27 · 未 AC 實機</p>
-<button class="dl" data-asset="4ea50c5d-v1.zip">下載 zip · 21 MB</button></div></article><article class="card" data-cat="測試" data-tab="測試" data-name="taipei city">
+<button class="dl" data-asset="4ea50c5d-v1.zip" data-mb="21">下載 zip · 21 MB</button></div></article><article class="card" data-cat="測試" data-tab="測試" data-name="taipei city">
 <div class="car"><div class="track"><img src="assets/9bda5e41/01.jpg" alt="Taipei City 路段 1" loading="lazy" draggable="false"><img src="assets/9bda5e41/02.jpg" alt="Taipei City 路段 2" loading="lazy" draggable="false"><img src="assets/9bda5e41/03.jpg" alt="Taipei City 路段 3" loading="lazy" draggable="false"><img src="assets/9bda5e41/04.jpg" alt="Taipei City 路段 4" loading="lazy" draggable="false"></div><span class="count">1 / 4</span><span class="hint">左右滑看不同路段</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-<div class="body"><div class="meta"><span class="tag">測試</span><span class="ok">驗證通過</span></div><h2>Taipei City</h2>
+<div class="body"><div class="meta"><span class="tag">測試</span><span class="ok">驗證通過</span></div><h3>Taipei City</h3>
 <p>6.3 km · 2026-12-27 · 未 AC 實機</p>
-<button class="dl" data-asset="9bda5e41-taipei_city.zip">下載 zip · 21 MB</button></div></article></section>
+<button class="dl" data-asset="9bda5e41-taipei_city.zip" data-mb="21">下載 zip · 21 MB</button></div></article></div>
 <div class="empty" id="empty">找不到符合的地圖，換個關鍵字或分類試試。</div>
-</main>
-<footer><div class="wrap">RM AC 地圖生成 · 地圖資料 © OpenStreetMap contributors（ODbL）<br>
-所有地圖皆為程式生成、未經 AC 實機驗證，下載前請自行評估。想生成自己的路線：<a href="https://rm-ac-track-builder.pages.dev/">rm-ac-track-builder.pages.dev</a></div></footer>
+</div></section>
+
+<section class="page" id="page-rank"><div class="wrap">
+<h2 class="sec">排行榜</h2>
+<p class="sec-sub">照里程、檔案大小或生成日期排，分類篩選就在這一頁，不用跳頁。</p>
+<div class="tools"><button class="chip rchip on" data-cat="全部">全部</button><button class="chip rchip" data-cat="台灣山路">台灣山路</button><button class="chip rchip" data-cat="海岸">海岸</button><button class="chip rchip" data-cat="城市高速">城市高速</button><button class="chip rchip" data-cat="機場">機場</button><button class="chip rchip" data-cat="國外">國外</button><button class="chip rchip" data-cat="測試">測試</button>
+<select id="sort"><option value="km">最長里程</option><option value="mb">檔案最大</option>
+<option value="date">最新生成</option><option value="imgs">預覽圖最多</option></select></div>
+<div class="rows" id="rows"><div class="row" data-cat="海岸" data-km="49.1644" data-mb="178.5" data-date="2027-01-01" data-imgs="4">
+<span class="no">1</span><img src="assets/fabc51f4/01.jpg" alt="台11線花蓮到豐濱第一段" loading="lazy">
+<div class="rinfo"><b>台11線花蓮到豐濱第一段</b><span>海岸 · 2027-01-01</span></div>
+<span class="rstat"><b class="rval">49.2</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="fabc51f4-11_fabc51f4a1f6.zip" data-mb="179">下載 · 179 MB</button></div><div class="row" data-cat="城市高速" data-km="36.4343" data-mb="174.7" data-date="2026-12-31" data-imgs="9">
+<span class="no">2</span><img src="assets/d1307b48/cover.jpg" alt="國道六號霧峰到埔里" loading="lazy">
+<div class="rinfo"><b>國道六號霧峰到埔里</b><span>城市高速 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">36.4</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="d1307b48-track_d1307b4823d6.zip" data-mb="175">下載 · 175 MB</button></div><div class="row" data-cat="海岸" data-km="35.0374" data-mb="139.6" data-date="2026-12-31" data-imgs="7">
+<span class="no">3</span><img src="assets/0dcc75c6/cover.jpg" alt="蘭嶼環島公路（開元港環島）" loading="lazy">
+<div class="rinfo"><b>蘭嶼環島公路（開元港環島）</b><span>海岸 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">35.0</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="0dcc75c6-track_0dcc75c68e31.zip" data-mb="140">下載 · 140 MB</button></div><div class="row" data-cat="城市高速" data-km="27.5998" data-mb="119.4" data-date="2026-12-31" data-imgs="6">
+<span class="no">4</span><img src="assets/f6b35fc8/cover.jpg" alt="國道一號市區段（台北到桃園）" loading="lazy">
+<div class="rinfo"><b>國道一號市區段（台北到桃園）</b><span>城市高速 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">27.6</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="f6b35fc8-track_f6b35fc85ddc.zip" data-mb="119">下載 · 119 MB</button></div><div class="row" data-cat="國外" data-km="25.825400000000002" data-mb="67.3" data-date="2026-12-27" data-imgs="4">
+<span class="no">5</span><img src="assets/3d32a7bf/01.jpg" alt="Los Angeles" loading="lazy">
+<div class="rinfo"><b>Los Angeles</b><span>國外 · 2026-12-27</span></div>
+<span class="rstat"><b class="rval">25.8</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="3d32a7bf-los_angeles.zip" data-mb="67">下載 · 67 MB</button></div><div class="row" data-cat="海岸" data-km="22.737299999999998" data-mb="79.7" data-date="2026-12-28" data-imgs="4">
+<span class="no">6</span><img src="assets/44dd838e/03.jpg" alt="花蓮" loading="lazy">
+<div class="rinfo"><b>花蓮</b><span>海岸 · 2026-12-28</span></div>
+<span class="rstat"><b class="rval">22.7</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="44dd838e-track_44dd838eaa9f.zip" data-mb="80">下載 · 80 MB</button></div><div class="row" data-cat="台灣山路" data-km="17.6512" data-mb="99.7" data-date="2026-12-31" data-imgs="9">
+<span class="no">7</span><img src="assets/3d98081d/cover.jpg" alt="縣道136 赤崁頂到國姓" loading="lazy">
+<div class="rinfo"><b>縣道136 赤崁頂到國姓</b><span>台灣山路 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">17.7</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="3d98081d-136_3d98081d00d7.zip" data-mb="100">下載 · 100 MB</button></div><div class="row" data-cat="台灣山路" data-km="13.9007" data-mb="117.1" data-date="2026-12-31" data-imgs="6">
+<span class="no">8</span><img src="assets/alishan-v5/01.jpg" alt="阿里山台18 隙頂到石棹" loading="lazy">
+<div class="rinfo"><b>阿里山台18 隙頂到石棹</b><span>台灣山路 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">13.9</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="alishan-v5-alishan_tai18.zip" data-mb="117">下載 · 117 MB</button></div><div class="row" data-cat="台灣山路" data-km="13.6186" data-mb="92.5" data-date="2026-12-30" data-imgs="6">
+<span class="no">9</span><img src="assets/cd829353/01.jpg" alt="北宜路線測試（坪林段）" loading="lazy">
+<div class="rinfo"><b>北宜路線測試（坪林段）</b><span>台灣山路 · 2026-12-30</span></div>
+<span class="rstat"><b class="rval">13.6</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="cd829353-track_cd8293535bb4.zip" data-mb="93">下載 · 93 MB</button></div><div class="row" data-cat="台灣山路" data-km="13.2153" data-mb="81.2" data-date="2026-12-31" data-imgs="7">
+<span class="no">10</span><img src="assets/1d5ad539/cover.jpg" alt="武嶺台14甲 翠峰到武嶺" loading="lazy">
+<div class="rinfo"><b>武嶺台14甲 翠峰到武嶺</b><span>台灣山路 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">13.2</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="1d5ad539-14_1d5ad539f7ee.zip" data-mb="81">下載 · 81 MB</button></div><div class="row" data-cat="機場" data-km="9.2554" data-mb="49.8" data-date="2026-12-30" data-imgs="3">
+<span class="no">11</span><img src="assets/taoyuan-airport-20261230/02.jpg" alt="桃園機場 RCTP" loading="lazy">
+<div class="rinfo"><b>桃園機場 RCTP</b><span>機場 · 2026-12-30</span></div>
+<span class="rstat"><b class="rval">9.3</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="taoyuan-airport-20261230-taoyuan_airport_rctp.zip" data-mb="50">下載 · 50 MB</button></div><div class="row" data-cat="國外" data-km="8.3338" data-mb="47.2" data-date="2026-12-31" data-imgs="6">
+<span class="no">12</span><img src="assets/7c40542e/01.jpg" alt="冰島雪地路線 Jökulsárlón" loading="lazy">
+<div class="rinfo"><b>冰島雪地路線 Jökulsárlón</b><span>國外 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">8.3</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="7c40542e-j_kuls_rl_n_7c40542e634d.zip" data-mb="47">下載 · 47 MB</button></div><div class="row" data-cat="海岸" data-km="7.5039" data-mb="79.0" data-date="2026-12-31" data-imgs="6">
+<span class="no">13</span><img src="assets/suhua-v4/01.jpg" alt="蘇花清水斷崖" loading="lazy">
+<div class="rinfo"><b>蘇花清水斷崖</b><span>海岸 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">7.5</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="suhua-v4-suhua_qingshui.zip" data-mb="79">下載 · 79 MB</button></div><div class="row" data-cat="海岸" data-km="7.3637" data-mb="79.9" data-date="2026-12-31" data-imgs="6">
+<span class="no">14</span><img src="assets/faed0a6e/01.jpg" alt="北海岸路線 台2線野柳到金山" loading="lazy">
+<div class="rinfo"><b>北海岸路線 台2線野柳到金山</b><span>海岸 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">7.4</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="faed0a6e-2_faed0a6e8460.zip" data-mb="80">下載 · 80 MB</button></div><div class="row" data-cat="國外" data-km="6.9299" data-mb="66.3" data-date="2026-12-28" data-imgs="4">
+<span class="no">15</span><img src="assets/7ce7cc74/01.jpg" alt="Monaco" loading="lazy">
+<div class="rinfo"><b>Monaco</b><span>國外 · 2026-12-28</span></div>
+<span class="rstat"><b class="rval">6.9</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="7ce7cc74-monaco.zip" data-mb="66">下載 · 66 MB</button></div><div class="row" data-cat="測試" data-km="6.7748" data-mb="21.1" data-date="2026-12-27" data-imgs="4">
+<span class="no">16</span><img src="assets/4ea50c5d/01.jpg" alt="台北地圖測試版v1" loading="lazy">
+<div class="rinfo"><b>台北地圖測試版v1</b><span>測試 · 2026-12-27</span></div>
+<span class="rstat"><b class="rval">6.8</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="4ea50c5d-v1.zip" data-mb="21">下載 · 21 MB</button></div><div class="row" data-cat="城市高速" data-km="6.690300000000001" data-mb="19.1" data-date="2026-12-27" data-imgs="4">
+<span class="no">17</span><img src="assets/04b93d8a/01.jpg" alt="萬華板橋" loading="lazy">
+<div class="rinfo"><b>萬華板橋</b><span>城市高速 · 2026-12-27</span></div>
+<span class="rstat"><b class="rval">6.7</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="04b93d8a-track.zip" data-mb="19">下載 · 19 MB</button></div><div class="row" data-cat="台灣山路" data-km="6.3114" data-mb="93.5" data-date="2026-12-31" data-imgs="7">
+<span class="no">18</span><img src="assets/59375e58/cover.jpg" alt="太魯閣中橫台8 天祥到燕子口" loading="lazy">
+<div class="rinfo"><b>太魯閣中橫台8 天祥到燕子口</b><span>台灣山路 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">6.3</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="59375e58-8_59375e589088.zip" data-mb="94">下載 · 94 MB</button></div><div class="row" data-cat="測試" data-km="6.291600000000001" data-mb="21.0" data-date="2026-12-27" data-imgs="4">
+<span class="no">19</span><img src="assets/9bda5e41/01.jpg" alt="Taipei City" loading="lazy">
+<div class="rinfo"><b>Taipei City</b><span>測試 · 2026-12-27</span></div>
+<span class="rstat"><b class="rval">6.3</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="9bda5e41-taipei_city.zip" data-mb="21">下載 · 21 MB</button></div><div class="row" data-cat="國外" data-km="6.1895" data-mb="19.8" data-date="2026-12-27" data-imgs="4">
+<span class="no">20</span><img src="assets/96da788d/02.jpg" alt="Santa Monica" loading="lazy">
+<div class="rinfo"><b>Santa Monica</b><span>國外 · 2026-12-27</span></div>
+<span class="rstat"><b class="rval">6.2</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="96da788d-santa_monica.zip" data-mb="20">下載 · 20 MB</button></div><div class="row" data-cat="台灣山路" data-km="6.181" data-mb="89.5" data-date="2026-12-31" data-imgs="7">
+<span class="no">21</span><img src="assets/81f8ec05/cover.jpg" alt="南橫台20 天池到埡口" loading="lazy">
+<div class="rinfo"><b>南橫台20 天池到埡口</b><span>台灣山路 · 2026-12-31</span></div>
+<span class="rstat"><b class="rval">6.2</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="81f8ec05-20_81f8ec05f83b.zip" data-mb="90">下載 · 90 MB</button></div><div class="row" data-cat="國外" data-km="6.1284" data-mb="97.8" data-date="2026-12-28" data-imgs="5">
+<span class="no">22</span><img src="assets/37925719/cover.jpg" alt="巴黎凱旋門" loading="lazy">
+<div class="rinfo"><b>巴黎凱旋門</b><span>國外 · 2026-12-28</span></div>
+<span class="rstat"><b class="rval">6.1</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="37925719-track.zip" data-mb="98">下載 · 98 MB</button></div><div class="row" data-cat="機場" data-km="5.1757" data-mb="65.3" data-date="2026-12-30" data-imgs="5">
+<span class="no">23</span><img src="assets/kaohsiung-airport-20261230/01.jpg" alt="高雄機場 RCKH" loading="lazy">
+<div class="rinfo"><b>高雄機場 RCKH</b><span>機場 · 2026-12-30</span></div>
+<span class="rstat"><b class="rval">5.2</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="kaohsiung-airport-20261230-kaohsiung_airport_rckh.zip" data-mb="65">下載 · 65 MB</button></div><div class="row" data-cat="海岸" data-km="4.0918" data-mb="31.3" data-date="2026-12-30" data-imgs="5">
+<span class="no">24</span><img src="assets/28b48160/04.jpg" alt="桃園濱海" loading="lazy">
+<div class="rinfo"><b>桃園濱海</b><span>海岸 · 2026-12-30</span></div>
+<span class="rstat"><b class="rval">4.1</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="28b48160-track_28b481600f39.zip" data-mb="31">下載 · 31 MB</button></div><div class="row" data-cat="機場" data-km="3.163" data-mb="64.9" data-date="2026-12-30" data-imgs="5">
+<span class="no">25</span><img src="assets/songshan-airport-20261230/01.jpg" alt="松山機場 RCSS" loading="lazy">
+<div class="rinfo"><b>松山機場 RCSS</b><span>機場 · 2026-12-30</span></div>
+<span class="rstat"><b class="rval">3.2</b><span class="runit">km</span></span>
+<button class="dl small" data-asset="songshan-airport-20261230-songshan_airport_rcss.zip" data-mb="65">下載 · 65 MB</button></div></div>
+<div class="empty" id="rankEmpty">這個分類還沒有地圖。</div>
+</div></section>
+
+<section class="page about" id="page-about"><div class="wrap">
+<h2 class="sec">關於 RM AC 地圖檔案庫</h2>
+<p>這裡收錄的地圖，全部由我們的 <a href="https://rm-ac-track-builder.pages.dev/">RM AC 地圖生成網站</a>自動生成。使用者在網站上選一條真實道路或框選區域，程式就自動抓取道路、地形、建築與街景資料，建模成 Assetto Corsa 可以開的地圖，驗證通過後交付下載。</p>
+<p>所以這裡的台灣山路、海岸公路、城市高架、機場和國外路線，都不是手工一張一張做的，而是同一個生成程式跑出來的成果。想開自己的路線，直接去生成網站選點就可以。</p>
+<div class="box"><p><b style="color:#f2f3f5">下載方式</b>：登入後點每張卡的下載按鈕，zip 解壓後放進 Assetto Corsa 的 content/tracks 資料夾。</p>
+<p><b style="color:#f2f3f5">資料來源</b>：地圖資料 © OpenStreetMap contributors（ODbL），高程與街景照片來自公開圖資，部分國家使用官方 3D 建築模型。</p>
+<p><b style="color:#f2f3f5">提醒</b>：所有地圖皆為程式自動生成、未經 AC 實機驗證，路況與實景可能有落差，下載前請自行評估。</p></div>
+</div></section>
+
+<footer><div class="wrap">RM AC 地圖生成 · 這裡的地圖全部由我們的網站自動生成<br>
+地圖資料 © OpenStreetMap contributors（ODbL）· 生成自己的路線：<a href="https://rm-ac-track-builder.pages.dev/">rm-ac-track-builder.pages.dev</a></div></footer>
 <div class="modal" id="modal"><div class="sheet">
 <h3>登入後下載</h3><p>下載地圖需要先登入，跟地圖生成網站同一個帳號，登入一次就好。</p>
 <button class="gbtn" id="googleBtn">使用 Google 登入</button>
 <button class="cancel" id="cancelBtn">先不要</button><div class="err" id="err"></div>
 </div></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-firebase.initializeApp({"apiKey": "AIzaSyBWlab03GMJVowBPsZtxGaXuBnm8Yqpi6E", "authDomain": "rm-ac-track-builder.firebaseapp.com", "projectId": "rm-ac-track-builder", "storageBucket": "rm-ac-track-builder.firebasestorage.app", "messagingSenderId": "661789656155", "appId": "1:661789656155:web:867d82412af5c212d76b7e"});
-const auth=firebase.auth();
-let user=null,pendingAsset=null,curTab='全部',curCat='全部';
+let curTab='全部',curCat='全部',rankCat='全部';
 const $=id=>document.getElementById(id);
 const RELEASE='https://github.com/RMTechStudio/RM-AC-Maps-Archive/releases/download/maps-v1/';
-function refreshAuth(){
+window.__user=null;window.__pendingAsset=null;
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('on',el.id==='page-'+p));
+  document.querySelectorAll('.pagetab').forEach(el=>el.classList.toggle('on',el.dataset.page===p));
+  if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.pagetab').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+if(['maps','rank','about'].includes(location.hash.slice(1)))showPage(location.hash.slice(1));
+window.__refreshAuth=function(){
+  const user=window.__user;
   $('authBtn').textContent=user?(user.displayName||user.email||'已登入')+' · 登出':'登入';
   document.querySelectorAll('.dl').forEach(b=>{
     b.classList.toggle('locked',!user);
-    b.textContent=(user?'下載 zip':'登入後下載')+' · '+b.dataset.mb+' MB';
+    const base=b.classList.contains('small')?'下載':'下載 zip';
+    b.textContent=(user?base:'登入後下載')+' · '+b.dataset.mb+' MB';
   });
-}
-document.querySelectorAll('.dl').forEach(b=>b.dataset.mb=b.textContent.match(/(\d+) MB/)[1]);
-auth.onAuthStateChanged(u=>{user=u;refreshAuth();
-  if(u&&pendingAsset){const a=pendingAsset;pendingAsset=null;$('modal').classList.remove('open');location.href=RELEASE+a;}});
-$('authBtn').onclick=()=>user?auth.signOut():$('modal').classList.add('open');
-$('cancelBtn').onclick=()=>{pendingAsset=null;$('modal').classList.remove('open');};
+};
+$('cancelBtn').onclick=()=>{window.__pendingAsset=null;$('modal').classList.remove('open');};
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('cancelBtn').onclick();});
-$('googleBtn').onclick=async()=>{$('err').textContent='';
-  try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
-  catch(e){$('err').textContent='登入失敗：'+(e.code==='auth/unauthorized-domain'?'這個網域還沒加入 Firebase 授權清單，請聯絡管理員。':e.message);}};
 document.querySelectorAll('.dl').forEach(b=>b.onclick=()=>{
-  if(user)location.href=RELEASE+b.dataset.asset;
-  else{pendingAsset=b.dataset.asset;$('modal').classList.add('open');}});
+  if(window.__user)location.href=RELEASE+b.dataset.asset;
+  else{window.__pendingAsset=b.dataset.asset;$('modal').classList.add('open');}});
 function apply(){
   const q=$('q').value.trim().toLowerCase();let n=0;
-  document.querySelectorAll('.card').forEach(c=>{
+  document.querySelectorAll('#grid .card').forEach(c=>{
     const show=(curTab==='全部'||c.dataset.tab===curTab)
       &&(curCat==='全部'||c.dataset.cat===curCat)
       &&(!q||c.dataset.name.includes(q));
@@ -220,11 +417,27 @@ function apply(){
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
   curTab=t.dataset.tab;curCat='全部';
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
-  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.cat==='全部'));
+  document.querySelectorAll('#page-maps .chip').forEach(x=>x.classList.toggle('on',x.dataset.cat==='全部'));
   apply();});
-document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{curCat=ch.dataset.cat;
-  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===ch));apply();});
+document.querySelectorAll('#page-maps .chip').forEach(ch=>ch.onclick=()=>{curCat=ch.dataset.cat;
+  document.querySelectorAll('#page-maps .chip').forEach(x=>x.classList.toggle('on',x===ch));apply();});
 $('q').addEventListener('input',apply);apply();
+const UNITS={km:['km',v=>(+v).toFixed(1)],mb:['MB',v=>Math.round(v)],date:['',v=>v.slice(5)],imgs:['張圖',v=>v]};
+function applyRank(){
+  const key=$('sort').value,rows=[...document.querySelectorAll('#rows .row')];
+  rows.sort((a,b)=>key==='date'?b.dataset.date.localeCompare(a.dataset.date):b.dataset[key]-a.dataset[key]);
+  let n=0;
+  rows.forEach(r=>{const show=rankCat==='全部'||r.dataset.cat===rankCat;
+    r.style.display=show?'':'none';
+    if(show){n++;r.querySelector('.no').textContent=n;
+      r.querySelector('.rval').textContent=UNITS[key][1](r.dataset[key]);
+      r.querySelector('.runit').textContent=UNITS[key][0];}
+    $('rows').appendChild(r);});
+  $('rankEmpty').style.display=n?'none':'block';
+}
+document.querySelectorAll('.rchip').forEach(ch=>ch.onclick=()=>{rankCat=ch.dataset.cat;
+  document.querySelectorAll('.rchip').forEach(x=>x.classList.toggle('on',x===ch));applyRank();});
+$('sort').addEventListener('change',applyRank);applyRank();
 document.querySelectorAll('.car').forEach(car=>{
   const track=car.querySelector('.track'),count=car.querySelector('.count'),
         dots=car.querySelectorAll('.dots i'),total=dots.length;
@@ -232,4 +445,23 @@ document.querySelectorAll('.car').forEach(car=>{
     const i=Math.min(total-1,Math.round(track.scrollLeft/track.clientWidth));
     count.textContent=(i+1)+' / '+total;
     dots.forEach((d,j)=>d.classList.toggle('on',j===i));},{passive:true});});
+window.__refreshAuth();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  if(typeof firebase==='undefined'){$('err').textContent='登入元件載入失敗，請重新整理。';return;}
+  firebase.initializeApp({"apiKey": "AIzaSyBWlab03GMJVowBPsZtxGaXuBnm8Yqpi6E", "authDomain": "rm-ac-track-builder.firebaseapp.com", "projectId": "rm-ac-track-builder", "storageBucket": "rm-ac-track-builder.firebasestorage.app", "messagingSenderId": "661789656155", "appId": "1:661789656155:web:867d82412af5c212d76b7e"});
+  const auth=firebase.auth();
+  auth.onAuthStateChanged(u=>{window.__user=u;window.__refreshAuth();
+    if(u&&window.__pendingAsset){const a=window.__pendingAsset;window.__pendingAsset=null;
+      $('modal').classList.remove('open');
+      location.href='https://github.com/RMTechStudio/RM-AC-Maps-Archive/releases/download/maps-v1/'+a;}});
+  $('authBtn').onclick=()=>window.__user?auth.signOut():$('modal').classList.add('open');
+  $('googleBtn').onclick=async()=>{$('err').textContent='';
+    try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
+    catch(e){$('err').textContent='登入失敗：'+(e.code==='auth/unauthorized-domain'?'這個網域還沒加入 Firebase 授權清單，請聯絡管理員。':e.message);}};
+})();
 </script></body></html>
