@@ -84,7 +84,14 @@ footer .wrap{padding-top:24px;padding-bottom:34px}
 .err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:10px;line-height:1.5}
 @media(max-width:640px){.nav-in,.wrap,.hero-in{padding-left:16px;padding-right:16px}
 .pagetab{padding:8px 11px;font-size:15px}.logo{display:none}
-.grid{grid-template-columns:1fr}.row img{width:84px}.rstat b{font-size:18px}}
+.grid{grid-template-columns:1fr}
+.row{display:grid;grid-template-columns:34px 76px minmax(0,1fr) auto;grid-template-areas:"no img info stat" "no img dl dl";column-gap:10px;row-gap:10px;padding:12px}
+.row .no{grid-area:no;width:auto;font-size:22px;align-self:center}
+.row img{grid-area:img;width:76px;align-self:center}
+.rinfo{grid-area:info;align-self:center}.rinfo b{white-space:normal;line-height:1.3;font-size:16px}
+.rinfo span{display:block;margin-top:3px;white-space:nowrap}
+.rstat{grid-area:stat;align-self:center}.rstat b{font-size:18px}
+.row .dl.small{grid-area:dl;width:100%;padding:10px}}
 </style></head><body>
 <nav><div class="nav-in"><div class="logo">RM <b>AC</b> MAPS</div>
 <button class="pagetab on" data-page="home">首頁</button>
