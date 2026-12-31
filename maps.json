@@ -435,23 +435,5 @@
    "assets/9bda5e41/03.jpg",
    "assets/9bda5e41/04.jpg"
   ]
- },
- {
-  "name": "我的賽道",
-  "cat": "測試",
-  "km": 6.291600000000001,
-  "passed": true,
-  "date": "2026-12-27",
-  "asset": "ac899dd8-track.zip",
-  "mb": 36.004604,
-  "thumb": "assets/ac899dd8/01.jpg",
-  "images": [
-   "assets/ac899dd8/01.jpg",
-   "assets/ac899dd8/02.jpg",
-   "assets/ac899dd8/03.jpg",
-   "assets/ac899dd8/04.jpg",
-   "assets/ac899dd8/05.jpg",
-   "assets/ac899dd8/06.jpg"
-  ]
  }
 ]
