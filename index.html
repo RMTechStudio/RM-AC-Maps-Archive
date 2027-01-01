@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RM AC 地圖檔案庫</title>
-<meta name="description" content="這裡的地圖全部由 RM AC 地圖生成網站自動生成：選真實道路，程式自動抓資料建模，登入後下載。">
+<meta name="description" content="這裡的地圖全部由 RM AC 地圖生成網站自動生成：選真實道路，程式自動抓資料建模，直接下載。">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#0b0d10;color:#f2f3f5;margin:0}
@@ -11,8 +11,6 @@ nav{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.88);backdrop-filt
 .logo{font-weight:900;letter-spacing:.04em;margin-right:auto;white-space:nowrap}.logo b{color:#ff3b30}
 .pagetab{padding:9px 16px;border-radius:999px;border:none;background:none;color:#aeb6c0;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
 .pagetab.on{background:#ff3b30;color:#fff}
-#authBtn{padding:9px 18px;border-radius:999px;border:1px solid #39414d;background:#14181e;color:#fff;font-size:15px;cursor:pointer;white-space:nowrap}
-#authBtn:hover{border-color:#ff3b30}
 .page{display:none}.page.on{display:block}
 .hero{position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:url(assets/f6b35fc8/cover.jpg) center/cover;filter:brightness(.42)}
@@ -59,7 +57,7 @@ input{flex:1;min-width:190px}input:focus,select:focus{border-color:#ff3b30}
 .card h3{font-size:20px;margin:10px 0 6px;line-height:1.3}
 .body p{color:#9aa3ad;margin:0 0 15px;font-size:14px}
 .dl{width:100%;padding:12px;border:none;border-radius:12px;background:#ff3b30;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
-.dl:hover{background:#e02e24}.dl.locked{background:#23282f;color:#c7ccd4}
+.dl:hover{background:#e02e24}
 .dl.small{width:auto;padding:10px 16px;font-size:14px;white-space:nowrap}
 .empty{display:none;text-align:center;color:#9aa3ad;padding:56px 0;font-size:17px}
 .rows{display:flex;flex-direction:column;gap:10px;padding-top:16px}
@@ -75,13 +73,6 @@ input{flex:1;min-width:190px}input:focus,select:focus{border-color:#ff3b30}
 .about .box p{font-size:15px;color:#9aa3ad;margin:6px 0}
 footer{border-top:1px solid #23282f;color:#8b939e;font-size:14px;line-height:1.7}
 footer .wrap{padding-top:24px;padding-bottom:34px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-.modal.open{display:flex}
-.sheet{background:#171b21;border:1px solid #2b313a;border-radius:20px;max-width:400px;width:100%;padding:30px 26px;text-align:center}
-.sheet h3{margin:0 0 10px;font-size:23px}.sheet p{color:#9aa3ad;line-height:1.65;margin:0 0 22px}
-.gbtn{width:100%;padding:13px;border-radius:12px;border:none;background:#fff;color:#111;font-size:16px;font-weight:800;cursor:pointer}
-.cancel{width:100%;padding:11px;border-radius:12px;border:none;background:none;color:#9aa3ad;font-size:15px;cursor:pointer;margin-top:8px}
-.err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:10px;line-height:1.5}
 @media(max-width:640px){.nav-in,.wrap,.hero-in{padding-left:16px;padding-right:16px}
 .pagetab{padding:8px 11px;font-size:15px}.logo{display:none}
 .grid{grid-template-columns:1fr}
@@ -98,13 +89,13 @@ footer .wrap{padding-top:24px;padding-bottom:34px}
 <button class="pagetab" data-page="maps">地圖庫</button>
 <button class="pagetab" data-page="rank">排行榜</button>
 <button class="pagetab" data-page="about">關於</button>
-<button id="authBtn">登入</button></div></nav>
+</div></nav>
 
 <section class="page on" id="page-home">
 <header class="hero"><div class="hero-in">
 <span class="badge">地圖由我們的網站自動生成</span>
 <h1>把真實道路<br>開進 <b>Assetto Corsa</b></h1>
-<p class="sub">這裡的每一張地圖，都是由 RM AC 地圖生成網站自動生成的：在網站上選一條真實道路，程式自動抓道路、地形與建築資料建模成 AC 地圖。這裡收錄已生成完成的成果，登入後即可下載。</p>
+<p class="sub">這裡的每一張地圖，都是由 RM AC 地圖生成網站自動生成的：在網站上選一條真實道路，程式自動抓道路、地形與建築資料建模成 AC 地圖。這裡收錄已生成完成的成果，直接下載。</p>
 <div class="cta"><button class="primary" data-goto="maps">逛地圖庫</button></div>
 <div class="stats"><div><b>32</b><span>張已生成地圖</span></div>
 <div><b>514 km</b><span>總里程</span></div>
@@ -148,7 +139,7 @@ footer .wrap{padding-top:24px;padding-bottom:34px}
 
 <section class="page" id="page-maps"><div class="wrap">
 <h2 class="sec">地圖庫</h2>
-<p class="sec-sub">全部 32 張都是由我們的網站自動生成的成果。登入後點下載，zip 解壓放進 AC 的 tracks 資料夾。</p>
+<p class="sec-sub">全部 32 張都是由我們的網站自動生成的成果。點下載，zip 解壓放進 AC 的 tracks 資料夾。</p>
 <nav class="tabs" id="tabs"><button class="tab on" data-tab="全部">全部地圖<b>32</b></button><button class="tab" data-tab="台灣道路">台灣道路<b>17</b></button><button class="tab" data-tab="機場">機場<b>3</b></button><button class="tab" data-tab="國外">國外<b>10</b></button><button class="tab" data-tab="測試">測試<b>2</b></button></nav>
 <div class="tools"><input id="q" type="search" placeholder="搜尋地圖名稱…"><button class="chip on" data-cat="全部">全部</button><button class="chip" data-cat="台灣山路">台灣山路 7</button><button class="chip" data-cat="海岸">海岸 6</button><button class="chip" data-cat="城市高速">城市高速 4</button><button class="chip" data-cat="機場">機場 3</button><button class="chip" data-cat="國外">國外 10</button><button class="chip" data-cat="測試">測試 2</button></div>
 <div class="count-line" id="countLine"></div>
@@ -426,23 +417,17 @@ footer .wrap{padding-top:24px;padding-bottom:34px}
 <h2 class="sec">關於 RM AC 地圖檔案庫</h2>
 <p>這裡收錄的地圖，全部由我們的 RM AC 地圖生成網站自動生成。使用者在網站上選一條真實道路或框選區域，程式就自動抓取道路、地形、建築與街景資料，建模成 Assetto Corsa 可以開的地圖，驗證通過後交付下載。</p>
 <p>所以這裡的台灣山路、海岸公路、城市高架、機場和國外路線，都不是手工一張一張做的，而是同一個生成程式跑出來的成果。</p>
-<div class="box"><p><b style="color:#f2f3f5">下載方式</b>：登入後點每張卡的下載按鈕，zip 解壓後放進 Assetto Corsa 的 content/tracks 資料夾。</p>
+<div class="box"><p><b style="color:#f2f3f5">下載方式</b>：點每張卡的下載按鈕，zip 解壓後放進 Assetto Corsa 的 content/tracks 資料夾。</p>
 <p><b style="color:#f2f3f5">資料來源</b>：地圖資料 © OpenStreetMap contributors（ODbL），高程與街景照片來自公開圖資，部分國家使用官方 3D 建築模型。</p>
 <p><b style="color:#f2f3f5">提醒</b>：所有地圖皆為程式自動生成、未經 AC 實機驗證，路況與實景可能有落差，下載前請自行評估。</p></div>
 </div></section>
 
 <footer><div class="wrap">RM AC 地圖生成 · 這裡的地圖全部由我們的網站自動生成<br>
 地圖資料 © OpenStreetMap contributors（ODbL）</div></footer>
-<div class="modal" id="modal"><div class="sheet">
-<h3>登入後下載</h3><p>下載地圖需要先登入，跟地圖生成網站同一個帳號，登入一次就好。</p>
-<button class="gbtn" id="googleBtn">使用 Google 登入</button>
-<button class="cancel" id="cancelBtn">先不要</button><div class="err" id="err"></div>
-</div></div>
 <script>
 let curTab='全部',curCat='全部',rankCat='全部';
 const $=id=>document.getElementById(id);
 const RELEASE='https://github.com/RMTechStudio/RM-AC-Maps-Archive/releases/download/maps-v1/';
-window.__user=null;window.__pendingAsset=null;
 function showPage(p){
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('on',el.id==='page-'+p));
   document.querySelectorAll('.pagetab').forEach(el=>el.classList.toggle('on',el.dataset.page===p));
@@ -452,20 +437,7 @@ function showPage(p){
 document.querySelectorAll('.pagetab').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
 if(['maps','rank','about'].includes(location.hash.slice(1)))showPage(location.hash.slice(1));
-window.__refreshAuth=function(){
-  const user=window.__user;
-  $('authBtn').textContent=user?(user.displayName||user.email||'已登入')+' · 登出':'登入';
-  document.querySelectorAll('.dl').forEach(b=>{
-    b.classList.toggle('locked',!user);
-    const base=b.classList.contains('small')?'下載':'下載 zip';
-    b.textContent=(user?base:'登入後下載')+' · '+b.dataset.mb+' MB';
-  });
-};
-$('cancelBtn').onclick=()=>{window.__pendingAsset=null;$('modal').classList.remove('open');};
-$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('cancelBtn').onclick();});
-document.querySelectorAll('.dl').forEach(b=>b.onclick=()=>{
-  if(window.__user)location.href=RELEASE+b.dataset.asset;
-  else{window.__pendingAsset=b.dataset.asset;$('modal').classList.add('open');}});
+document.querySelectorAll('.dl').forEach(b=>b.onclick=()=>location.href=RELEASE+b.dataset.asset);
 function apply(){
   const q=$('q').value.trim().toLowerCase();let n=0;
   document.querySelectorAll('#grid .card').forEach(c=>{
@@ -507,23 +479,5 @@ document.querySelectorAll('.car').forEach(car=>{
     const i=Math.min(total-1,Math.round(track.scrollLeft/track.clientWidth));
     count.textContent=(i+1)+' / '+total;
     dots.forEach((d,j)=>d.classList.toggle('on',j===i));},{passive:true});});
-window.__refreshAuth();
 </script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
-(function(){
-  const $=id=>document.getElementById(id);
-  if(typeof firebase==='undefined'){$('err').textContent='登入元件載入失敗，請重新整理。';return;}
-  firebase.initializeApp({"apiKey": "AIzaSyBWlab03GMJVowBPsZtxGaXuBnm8Yqpi6E", "authDomain": "rm-ac-track-builder.firebaseapp.com", "projectId": "rm-ac-track-builder", "storageBucket": "rm-ac-track-builder.firebasestorage.app", "messagingSenderId": "661789656155", "appId": "1:661789656155:web:867d82412af5c212d76b7e"});
-  const auth=firebase.auth();
-  auth.onAuthStateChanged(u=>{window.__user=u;window.__refreshAuth();
-    if(u&&window.__pendingAsset){const a=window.__pendingAsset;window.__pendingAsset=null;
-      $('modal').classList.remove('open');
-      location.href='https://github.com/RMTechStudio/RM-AC-Maps-Archive/releases/download/maps-v1/'+a;}});
-  $('authBtn').onclick=()=>window.__user?auth.signOut():$('modal').classList.add('open');
-  $('googleBtn').onclick=async()=>{$('err').textContent='';
-    try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
-    catch(e){$('err').textContent='登入失敗：'+(e.code==='auth/unauthorized-domain'?'這個網域還沒加入 Firebase 授權清單，請聯絡管理員。':e.message);}};
-})();
-</script></body></html>
+</body></html>
