@@ -370,22 +370,6 @@
   ]
  },
  {
-  "name": "萬華板橋",
-  "cat": "城市高速",
-  "km": 6.690300000000001,
-  "passed": false,
-  "date": "2026-12-27",
-  "asset": "04b93d8a-track.zip",
-  "mb": 19.113776,
-  "thumb": "assets/04b93d8a/01.jpg",
-  "images": [
-   "assets/04b93d8a/01.jpg",
-   "assets/04b93d8a/02.jpg",
-   "assets/04b93d8a/03.jpg",
-   "assets/04b93d8a/04.jpg"
-  ]
- },
- {
   "name": "桃園機場 RCTP",
   "cat": "機場",
   "km": 9.2554,
@@ -485,22 +469,6 @@
   ]
  },
  {
-  "name": "Santa Monica",
-  "cat": "國外",
-  "km": 6.1895,
-  "passed": true,
-  "date": "2026-12-27",
-  "asset": "96da788d-santa_monica.zip",
-  "mb": 19.779288,
-  "thumb": "assets/96da788d/02.jpg",
-  "images": [
-   "assets/96da788d/02.jpg",
-   "assets/96da788d/01.jpg",
-   "assets/96da788d/03.jpg",
-   "assets/96da788d/04.jpg"
-  ]
- },
- {
   "name": "巴黎凱旋門",
   "cat": "國外",
   "km": 6.1284,
@@ -531,22 +499,6 @@
    "assets/4ea50c5d/02.jpg",
    "assets/4ea50c5d/03.jpg",
    "assets/4ea50c5d/04.jpg"
-  ]
- },
- {
-  "name": "Taipei City",
-  "cat": "測試",
-  "km": 6.291600000000001,
-  "passed": true,
-  "date": "2026-12-27",
-  "asset": "9bda5e41-taipei_city.zip",
-  "mb": 21.025805,
-  "thumb": "assets/9bda5e41/01.jpg",
-  "images": [
-   "assets/9bda5e41/01.jpg",
-   "assets/9bda5e41/02.jpg",
-   "assets/9bda5e41/03.jpg",
-   "assets/9bda5e41/04.jpg"
   ]
  }
 ]
