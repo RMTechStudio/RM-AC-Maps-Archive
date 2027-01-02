@@ -419,22 +419,6 @@
   ]
  },
  {
-  "name": "Los Angeles",
-  "cat": "國外",
-  "km": 25.825400000000002,
-  "passed": true,
-  "date": "2026-12-27",
-  "asset": "3d32a7bf-los_angeles.zip",
-  "mb": 67.306954,
-  "thumb": "assets/3d32a7bf/01.jpg",
-  "images": [
-   "assets/3d32a7bf/01.jpg",
-   "assets/3d32a7bf/02.jpg",
-   "assets/3d32a7bf/03.jpg",
-   "assets/3d32a7bf/04.jpg"
-  ]
- },
- {
   "name": "冰島雪地路線 Jökulsárlón",
   "cat": "國外",
   "km": 8.3338,
@@ -450,22 +434,6 @@
    "assets/7c40542e/04.jpg",
    "assets/7c40542e/05.jpg",
    "assets/7c40542e/06.jpg"
-  ]
- },
- {
-  "name": "Monaco",
-  "cat": "國外",
-  "km": 6.9299,
-  "passed": true,
-  "date": "2026-12-28",
-  "asset": "7ce7cc74-monaco.zip",
-  "mb": 66.277902,
-  "thumb": "assets/7ce7cc74/01.jpg",
-  "images": [
-   "assets/7ce7cc74/01.jpg",
-   "assets/7ce7cc74/02.jpg",
-   "assets/7ce7cc74/03.jpg",
-   "assets/7ce7cc74/04.jpg"
   ]
  },
  {
