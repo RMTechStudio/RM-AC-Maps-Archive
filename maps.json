@@ -452,21 +452,5 @@
    "assets/37925719/03.jpg",
    "assets/37925719/04.jpg"
   ]
- },
- {
-  "name": "台北地圖測試版v1",
-  "cat": "測試",
-  "km": 6.7748,
-  "passed": true,
-  "date": "2026-12-27",
-  "asset": "4ea50c5d-v1.zip",
-  "mb": 21.1343,
-  "thumb": "assets/4ea50c5d/01.jpg",
-  "images": [
-   "assets/4ea50c5d/01.jpg",
-   "assets/4ea50c5d/02.jpg",
-   "assets/4ea50c5d/03.jpg",
-   "assets/4ea50c5d/04.jpg"
-  ]
  }
 ]
